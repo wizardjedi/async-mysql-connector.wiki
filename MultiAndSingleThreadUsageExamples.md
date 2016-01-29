@@ -100,21 +100,35 @@ public void q(Query query) throws InterruptedException {
 public void stop() {
     pool.shutdown();
 }
-} ```
+} 
+```
 
 and the tests
 
-``` package async.test;
+```java 
+package async.test;
 
 import java.sql.SQLException;
-
-import org.async.jdbc.AsyncConnection; import org.async.jdbc.Connection; import org.async.jdbc.PreparedQuery; import org.async.jdbc.PreparedStatement; import org.async.jdbc.ResultSet; import org.async.jdbc.ResultSetCallback; import org.async.jdbc.SuccessCallback; import org.async.mysql.MysqlConnection; import org.async.mysql.protocol.packets.OK; import org.async.net.Multiplexer; import org.junit.Test; import java.io.IOException; import java.util.ArrayList; import java.util.List; import java.util.Random; import java.util.concurrent.atomic.AtomicBoolean;
+import org.async.jdbc.AsyncConnection; 
+import org.async.jdbc.Connection; 
+import org.async.jdbc.PreparedQuery; 
+import org.async.jdbc.PreparedStatement; 
+import org.async.jdbc.ResultSet; 
+import org.async.jdbc.ResultSetCallback; 
+import org.async.jdbc.SuccessCallback; 
+import org.async.mysql.MysqlConnection; 
+import org.async.mysql.protocol.packets.OK; 
+import org.async.net.Multiplexer; 
+import org.junit.Test; 
+import java.io.IOException; 
+import java.util.ArrayList; 
+import java.util.List; 
+import java.util.Random; 
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class TestAsync2 {
 
 private final int TEST_DURATION = 120000;
-
-
 
 @Test
 public void singleThreadTest() throws IOException {
@@ -198,8 +212,6 @@ public void singleThreadTest() throws IOException {
 
         }
 
-
-
         stop.set(true);
         for (int i=0;i<10;i++) {
             mpx.select(100);
@@ -213,9 +225,6 @@ public void multiThreadTest() throws IOException, InterruptedException {
 
 
     final Random random = new Random();
-
-
-
 
         for(int i=0;i<32;i++) {
             new Thread(new Runnable() {
