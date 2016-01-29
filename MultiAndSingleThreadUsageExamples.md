@@ -1,14 +1,33 @@
-CREATE TABLE `test` ( `id` int(11) NOT NULL, `updated` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, `status` int(11) NOT NULL, `content` varchar(255) DEFAULT NULL, PRIMARY KEY (`id`) ) ENGINE=MEMORY DEFAULT CHARSET=latin1
+```sql
+CREATE TABLE `test` ( 
+     `id` int(11) NOT NULL, 
+     `updated` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, 
+     `status` int(11) NOT NULL, 
+     `content` varchar(255) DEFAULT NULL, 
+PRIMARY KEY (`id`) 
+) ENGINE=MEMORY DEFAULT CHARSET=latin1;
+```
 
 with 1M random rows
 
 Thread Safe Multiplexer Wrapper
 
-``` package async.test;
+```java 
+package async.test;
 
-import java.io.IOException; import java.sql.SQLException; import java.util.ArrayList; import java.util.List; import java.util.concurrent.ArrayBlockingQueue; import java.util.concurrent.DelayQueue; import java.util.concurrent.ExecutorService; import java.util.concurrent.Executors; import java.util.concurrent.TimeUnit;
-
-import org.async.jdbc.SuccessCallback; import org.async.mysql.MysqlConnection; import org.async.mysql.protocol.packets.OK; import org.async.net.Multiplexer;
+import java.io.IOException; 
+import java.sql.SQLException; 
+import java.util.ArrayList; 
+import java.util.List; 
+import java.util.concurrent.ArrayBlockingQueue; 
+import java.util.concurrent.DelayQueue; 
+import java.util.concurrent.ExecutorService; 
+import java.util.concurrent.Executors; 
+import java.util.concurrent.TimeUnit;
+import org.async.jdbc.SuccessCallback; 
+import org.async.mysql.MysqlConnection; 
+import org.async.mysql.protocol.packets.OK; 
+import org.async.net.Multiplexer;
 
 public class ThreadSafeWrapper { public interface Query { void doInConnection(MysqlConnection con);
 
